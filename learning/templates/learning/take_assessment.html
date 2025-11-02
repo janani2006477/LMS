@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ assessment.title }}</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        .question-card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 0 10px #ddd; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>{{ assessment.title }}</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for q in questions %}
+        <div class="question-card">
+            <p><b>Q{{ forloop.counter }}.</b> {{ q.question }}</p>
+            {% for opt in q.options %}
+            <label>
+                <input type="radio" name="{{ q.question }}" value="{{ opt }}"> {{ opt }}
+            </label><br>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

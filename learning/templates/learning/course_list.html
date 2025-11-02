@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Courses</title></head>
+<body>
+    <h1>Available Courses</h1>
+    <a href="{% url 'home' %}">🏠 Home</a> | 
+    <a href="{% url 'add_course' %}">➕ Add Course</a>
+    <ul>
+        {% for course in courses %}
+            <li>
+                <a href="{% url 'course_detail' course.pk %}">{{ course.title }}</a> - {{ course.category }}
+            </li>
+        {% empty %}
+            <li>No courses available</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

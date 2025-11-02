@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.title }}</title>
+</head>
+<body>
+    <h1>{{ course.title }}</h1>
+
+    <p><strong>Description:</strong> {{ course.description }}</p>
+    <p><strong>Category:</strong> {{ course.category }}</p>
+    <p><strong>Status:</strong> {{ course.status }}</p>
+
+    <h3>Course Content:</h3>
+    <pre>{{ course.content_json|safe }}</pre>
+
+    <hr>
+
+    <!-- 🧑‍🎓 Enroll Button -->
+    <form action="{% url 'enroll_course' course.pk %}" method="post">
+        {% csrf_token %}
+        <button type="submit">🧑‍🎓 Enroll in this Course</button>
+    </form>
+
+    <p>
+        <a href="{% url 'take_assessment' course.pk %}">🧠 Take Assessment</a>
+    </p>
+
+    <br>
+    <a href="{% url 'course_list' %}">⬅ Back to Courses</a>
+</body>
+</html>

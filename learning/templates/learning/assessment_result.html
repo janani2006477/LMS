@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ assessment.title }} Result</title>
+    <style>
+        body { font-family: Arial; background: #eef2f5; text-align: center; padding: 50px; }
+        .result-box { background: white; padding: 40px; display: inline-block; border-radius: 12px; box-shadow: 0 0 10px #bbb; }
+        h2 { color: #007bff; }
+        .pass { color: green; }
+        .fail { color: red; }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h2>{{ assessment.title }} - Result</h2>
+        <p><b>Your Score:</b> {{ result.score }} / {{ result.total }}</p>
+        {% if result.passed %}
+            <h3 class="pass">🎉 Congratulations! You Passed!</h3>
+        {% else %}
+            <h3 class="fail">❌ You did not pass. Try again!</h3>
+        {% endif %}
+    </div>
+</body>
+</html>

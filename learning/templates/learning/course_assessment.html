@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Assessments</title>
+</head>
+<body>
+    <h1>🧠 Assessments for this Course</h1>
+    <a href="{% url 'course_list' %}">⬅ Back to Courses</a>
+    <hr>
+
+    {% if assessments %}
+        <ul>
+        {% for assessment in assessments %}
+            <li>
+                <h3>{{ assessment.title }}</h3>
+                <p><strong>Total Marks:</strong> {{ assessment.total_marks }}</p>
+                <p><strong>Passing Marks:</strong> {{ assessment.passing_marks }}</p>
+                <p><strong>Questions:</strong></p>
+                <pre>{{ assessment.questions_json|safe }}</pre>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No assessments available for this course yet.</p>
+    {% endif %}
+</body>
+</html>
